@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finans Hakkında 100 Altın Bilgi</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --primary: #fbbf24;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        header h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background: rgba(255,255,255,0.05);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-box span {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            padding: 0 20px;
+        }
+
+        .btn {
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--primary);
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background-color: var(--primary);
+            color: var(--bg-color);
+            transform: translateY(-2px);
+        }
+
+        .btn.active {
+            background-color: var(--primary);
+            color: var(--bg-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .info-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 200px;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            border-color: rgba(251, 191, 36, 0.3);
+        }
+
+        .card-number {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: rgba(255,255,255,0.05);
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 15px;
+            width: fit-content;
+        }
+
+        .cat-birikim { background: #0284c7; color: white; }
+        .cat-yatirim { background: #7c3aed; color: white; }
+        .cat-genel { background: #059669; color: white; }
+        .cat-tarih { background: #b45309; color: white; }
+
+        .card-text {
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+            color: #e2e8f0;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .read-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.2s;
+        }
+
+        .read-btn:hover {
+            color: var(--success);
+        }
+
+        .info-card.is-read {
+            opacity: 0.6;
+            border-color: var(--success);
+        }
+
+        .info-card.is-read .read-btn {
+            color: var(--success);
+        }
+
+        /* Modal for Random Fact */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+            border: 2px solid var(--primary);
+            text-align: center;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .close-modal:hover {
+            color: var(--text-main);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 50px;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1><i class="fa-solid fa-chart-line"></i> Finansın 100 Altın Kuralı</h1>
+        <p>Finansal okuryazarlığınızı artıracak, ufuk açıcı 100 stratejik bilgi ve tarihi dipnot.</p>
+        <div class="stats-container">
+            <div class="stat-box">Toplam Bilgi: <span>100</span></div>
+            <div class="stat-box">Okunan: <span id="read-count">0</span></div>
+        </div>
+    </header>
+
+    <div class="controls">
+        <button class="btn active" onclick="filterCategory('all', this)">Tümü</button>
+        <button class="btn" onclick="filterCategory('birikim', this)"><i class="fa-solid fa-piggy-bank"></i> Birikim & Bütçe</button>
+        <button class="btn" onclick="filterCategory('yatirim', this)"><i class="fa-solid fa-wallet"></i> Yatırım & Borsa</button>
+        <button class="btn" onclick="filterCategory('genel', this)"><i class="fa-solid fa-brain"></i> Finansal Zeka</button>
+        <button class="btn" onclick="filterCategory('tarih', this)"><i class="fa-solid fa-landmark"></i> Finans Tarihi</button>
+        <button class="btn" style="border-color: #10b981;" onclick="showRandomFact()"><i class="fa-solid fa-dice"></i> Rastgele Bilgi Getir</button>
+    </div>
+
+    <div class="container">
+        <div class="info-grid" id="facts-grid">
+            </div>
+    </div>
+
+    <div class="modal" id="fact-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div id="modal-badge" class="category-badge"></div>
+            <h2 style="margin: 20px 0; font-size: 1.4rem;" id="modal-text"></h2>
+            <button class="btn" style="margin: 0 auto;" onclick="closeModal()">Anladım</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Finans Rehberi. GitHub Pages üzerinde sevgiyle barındırılmaktadır.</p>
+    </footer>
+
+    <script>
+        // 100 Finansal Bilgi Veri Seti
+        const financeFacts = [
+            // BİRİKİM & BÜTÇE (1-25)
+            { id: 1, cat: 'birikim', text: "50/30/20 Kuralı: Gelirinizin %50'sini ihtiyaçlarınıza, %30'unu isteklerinize ayırın ve en az %20'sini biriktirin." },
+            { id: 2, cat: 'birikim', text: "Önce Kendine Öde: Maaşınızı alır almaz harcamaya başlamadan önce birikim tutarını kenara ayırın." },
+            { id: 3, cat: 'birikim', text: "Acil Durum Fonu: Beklenmedik durumlar için en az 3 ila 6 aylık zorunlu gideriniz kadar nakit bulundurun." },
+            { id: 4, cat: 'birikim', text: "Enflasyon, paranızın satın alma gücünü zamanla azaltır; nakitte kalan para aslında değer kaybeden paradır." },
+            { id: 5, cat: 'birikim', text: "Bileşik Getiri, Albert Einstein tarafından 'Dünyanın 8. Harikası' olarak nitelendirilmiştir." },
+            { id: 6, cat: 'birikim', text: "Küçük harcamaların birikimi büyüktür. Günde içtiğiniz bir dışarı kahvesinin yıllık maliyeti sandığınızdan çok daha yüksektir." },
+            { id: 7, cat: 'birikim', text: "Bütçe yapmak, paranıza nereye gideceğini söylemektir, nereye gittiğini merak etmek değil." },
+            { id: 8, cat: 'birikim', text: "Borç alırken faiz oranına değil, yıllık toplam maliyet oranına (YMO) odaklanın." },
+            { id: 9, cat: 'birikim', text: "Kredi kartı bir gelir kaynağı değil, sadece bir ödeme aracıdır." },
+            { id: 10, cat: 'birikim', text: "İstek ve ihtiyaç arasındaki farkı bilin. Bir şeyi almadan önce kendinize 48 saat düşünme süresi verin." },
+            { id: 11, cat: 'birikim', text: "Otomatik birikim talimatları, birikim disiplini kazanmanın en kolay ve etkili yoludur." },
+            { id: 12, cat: 'birikim', text: "Aboneliklerinizi düzenli gözden geçirin. Kullanmadığınız dijital platformlar bütçenizi sinsice eritir." },
+            { id: 13, cat: 'birikim', text: "Finansal özgürlük, pasif gelirlerinizin aylık yaşam giderlerinizi karşılamaya başladığı andır." },
+            { id: 14, cat: 'birikim', text: "Kötü borç (tüketim için yapılan), iyi borçtan (getiri sağlayan varlıklar için yapılan) ayırt edilmelidir." },
+            { id: 15, cat: 'birikim', text: "Kredi notunuz, gelecekteki finansal maliyetlerinizi belirleyen en önemli dijital kimliğinizdir." },
+            { id: 16, cat: 'birikim', text: "Net değeriniz, toplam varlıklarınızdan toplam borçlarınız çıkarıldığında kalan tutardır." },
+            { id: 17, cat: 'birikim', text: "Alışverişe asla aç karnına veya moraliniz bozukken çıkmayın; duygusal harcamaları tetikler." },
+            { id: 18, cat: 'birikim', text: "Tasarruf edilen her kuruş, kazanılan bir kuruştan daha değerlidir çünkü vergiden muaftır." },
+            { id: 19, cat: 'birikim', text: "Geliriniz arttıkça yaşam standardınızı aynı hızda artırmayın; buna 'yaşam tarzı enflasyonu' denir." },
+            { id: 20, cat: 'birikim', text: "Mali durumunuzu haftalık olarak 15 dakika incelemek, ay sonu sürprizlerini engeller." },
+            { id: 21, cat: 'birikim', text: "Bir malın gerçek maliyeti, fiyatı bölü onu kaç saat çalışarak kazandığınızdır." },
+            { id: 22, cat: 'birikim', text: "Pahalı kıyafetler veya arabalar zenginlik göstergesi olabilir ama her zaman finansal güç göstergesi değildir." },
+            { id: 23, cat: 'birikim', text: "Kredi kartı ekstrenizin her zaman asgari tutarını değil, dönem borcunun tamamını ödeyin." },
+            { id: 24, cat: 'birikim', text: "Finansal hedeflerinizi yazılı hale getirin; yazılı hedeflere ulaşma oranı %42 daha yüksektir." },
+            { id: 25, cat: 'birikim', text: "Birikim yapmaya başlamak için hiçbir zaman erken veya geç değildir; en önemli adım ilk adımı atmaktır." },
+
+            // YATIRIM & BORSA (26-50)
+            { id: 26, cat: 'yatirim', text: "Çeşitlendirme: Tüm yumurtalarınızı aynı sepete koymayın. Riskleri farklı varlıklara dağıtın." },
+            { id: 27, cat: 'yatirim', text: "Dolar Maliyet Ortalaması (DCA): Fiyata bakmaksızın düzenli aralıklarla sabit tutarda yatırım yapmak riskleri yumuşatır." },
+            { id: 28, cat: 'yatirim', text: "Hisse senedi almak, bir şirketin gelecekteki karlılığına ve büyümesine ortak olmaktır." },
+            { id: 29, cat: 'yatirim', text: "Yüksek getiri her zaman yüksek risk barındırır. Kolay ve hızlı kazanç vaatlerine şüpheyle yaklaşın." },
+            { id: 30, cat: 'yatirim', text: "72 Kuralı: Yatırımınızın kaç yılda ikiye katlanacağını bulmak için 72'yi yıllık faiz/getiri oranına bölün." },
+            { id: 31, cat: 'yatirim', text: "Borsa sabırsızların parasını sabırlılara aktardığı bir mekanizmadır (Warren Buffett)." },
+            { id: 32, cat: 'yatirim', text: "En iyi yatırım, kendinize yaptığınız yatırımdır. Bilgi birikiminiz en büyük finansal varlığınızdır." },
+            { id: 33, cat: 'yatirim', text: "Temettü (Kar Payı) ödeyen şirketler, uzun vadeli yatırımcılar için pasif gelir fabrikaları gibidir." },
+            { id: 34, cat: 'yatirim', text: "Anlamadığınız, iş modelini çözemediğiniz hiçbir fona veya şirkete yatırım yapmayın." },
+            { id: 35, cat: 'yatirim', text: "Piyasa zamanlaması yapmaya çalışmak yerine piyasada geçirilen süre (uzun vade) daha çok kazandırır." },
+            { id: 36, cat: 'yatirim', text: "Yatırım yaparken duygularınızı (korku ve açgözlülük) tamamen devre dışı bırakmayı öğrenmelisiniz." },
+            { id: 37, cat: 'yatirim', text: "Altın, tarih boyunca jeopolitik krizlerde ve yüksek enflasyon dönemlerinde güvenli liman olmuştur." },
+            { id: 38, cat: 'yatirim', text: "Kaldıraçlı işlemler kazancı katlayabileceği gibi, tüm sermayenizi saniyeler içinde sıfırlayabilir." },
+            { id: 39, cat: 'yatirim', text: "Ayı Piyasası fiyatların düşüş trendinde olduğunu, Boğa Piyasası ise yükseliş trendinde olduğunu ifade eder." },
+            { id: 40, cat: 'yatirim', text: "Likidite, bir varlığın değer kaybetmeden ne kadar hızlı nakde çevrilebileceğinin ölçüsüdür." },
+            { id: 41, cat: 'yatirim', text: "Yatırım fonları, profesyonel yöneticiler tarafından yönetilen ve küçük yatırımcıya çeşitlilik sunan araçlardır." },
+            { id: 42, cat: 'yatirim', text: "Sadece geçmiş getirilere bakarak yatırım kararı almayın; geçmiş performans gelecek için garanti vermez." },
+            { id: 43, cat: 'yatirim', text: "Volatilite, fiyatların belirli bir zaman dilimindeki dalgalanma sıklığı ve büyüklüğüdür." },
+            { id: 44, cat: 'yatirim', text: "Gayrimenkul yatırımı hem kira geliri (nakit akışı) hem de değer artışı potansiyeli sunar." },
+            { id: 45, cat: 'yatirim', text: "Borsada panik satışı yapmak, genellikle zararı kesinleştirmekten başka işe yaramaz." },
+            { id: 46, cat: 'yatirim', text: "Endeks fonları (ETF), borsa endeksini takip ederek düşük maliyetli piyasa getirisi sağlar." },
+            { id: 47, cat: 'yatirim', text: "Kripto varlıklar yüksek teknolojik potansiyele sahip olmakla birlikte aşırı yüksek risk ve volatilite içerir." },
+            { id: 48, cat: 'yatirim', text: "Şirket analizi yaparken sadece Fiyat/Kazanç (F/K) oranına değil, borçluluk yapısına da bakın." },
+            { id: 49, cat: 'yatirim', text: "Zaman ufku: Yaşınız gençse daha riskli ve büyümeye odaklı, yaşınız ilerlediyse daha defansif varlıklara yönelin." },
+            { id: 50, cat: 'yatirim', text: "Başkalarından aldığınız tüyo ve duyumlarla yatırım yapmak, sisli havada farları kapalı araç sürmeye benzer." },
+
+            // FİNANSAL ZEKA (51-75)
+            { id: 51, cat: 'genel', text: "Aktif Varlık cebinize para koyan şeydir; Pasif Varlık ise cebinizden para çıkaran şeydir (Robert Kiyosaki)." },
+            { id: 52, cat: 'genel', text: "Finansal okuryazarlık, paradan daha çok para psikolojisini ve insan davranışlarını yönetebilme sanatıdır." },
+            { id: 53, cat: 'genel', text: "Fiyat, bir mal için ödediğiniz bedeldir; değer ise o mal karşılığında elde ettiğiniz faydadır." },
+            { id: 54, cat: 'genel', text: "Zenginlik, biriktirdiğiniz ve yatırdığınız parayla ölçülür, harcadığınız parayla değil." },
+            { id: 55, cat: 'genel', text: "Gelir çeşitliliği yaratın. Tek bir gelir kaynağına (örneğin sadece maaş) bağımlı olmak büyük risktir." },
+            { id: 56, cat: 'genel', text: "Paranın kendisi bir amaç değil, hayatınızı kendi şartlarınızla yaşamanızı sağlayan bir araçtır." },
+            { id: 57, cat: 'genel', text: "FOMO (Fırsatı Kaçırma Korkusu) finansal piyasalarda en çok para kaybettiren duygudur." },
+            { id: 58, cat: 'genel', text: "Asla gücünüzü aşan harcamalarla başkalarını etkilemeye çalışmayın; günün sonunda borçla baş başa kalırsınız." },
+            { id: 59, cat: 'genel', text: "Fırsat maliyeti: Bir finansal kararı seçerken vazgeçtiğiniz diğer en iyi seçeneğin getirisidir." },
+            { id: 60, cat: 'genel', text: "Enflasyon karşısında paranızı korumak lüks değil, finansal bir zorunluluktur." },
+            { id: 61, cat: 'genel', text: "Finansal başarı zeka seviyenizden ziyade, davranışsal disiplininiz ile doğrudan korelasyon gösterir." },
+            { id: 62, cat: 'genel', text: "Erken yaşta finansal okuryazarlık eğitimi almak, hayat boyu verilecek yanlış kararların önüne geçer." },
+            { id: 63, cat: 'genel', text: "Vergiler ve komisyon oranları yatırımlarınızın gizli kemirgenleridir; her zaman optimize edin." },
+            { id: 64, cat: 'genel', text: "Sigorta yaptırmak, büyük ölçekli finansal felaketlere karşı varlıklarınızı koruma kalkanıdır." },
+            { id: 65, cat: 'genel', text: "Kendi işinizi kurmak en yüksek finansal getiri potansiyelini taşır ancak risk oranı da aynı derecede büyüktür." },
+            { id: 66, cat: 'genel', text: "Sürü psikolojisinden uzak durun. Herkes aynı varlığı konuşup satın alıyorsa, genellikle tren çoktan kaçmıştır." },
+            { id: 67, cat: 'genel', text: "Zaman paradan daha değerlidir çünkü parayı yeniden kazanabilirsiniz ama zamanı asla geri getiremezsiniz." },
+            { id: 68, cat: 'genel', text: "Finansal planlama dinamik bir süreçtir; evlilik, çocuk veya iş değişikliği gibi dönemlerde güncellenmelidir." },
+            { id: 69, cat: 'genel', text: "Geliriniz ne olursa olsun, finansal planınız yoksa rüzgarda savrulan bir yaprak gibi kalırsınız." },
+            { id: 70, cat: 'genel', text: "Birikim yaparken hayatın tadını çıkarmayı unutmayın; finansal denge sürdürülebilirliğin anahtarıdır." },
+            { id: 71, cat: 'genel', text: "Maddi varlıklar yerine deneyimlere (eğitim, seyahat) yatırım yapmak uzun vadede daha yüksek mutluluk sağlar." },
+            { id: 72, cat: 'genel', text: "Borç sarmalından çıkmak için en yüksek faizli borçtan başlamalısınız (Çığ Yöntemi)." },
+            { id: 73, cat: 'genel', text: "Finansal kararlar alırken 'keşke' dememek için her zaman en kötü senaryoyu önceden simüle edin." },
+            { id: 74, cat: 'genel', text: "Zenginlerin ortak özelliği, lüks harcamalarını aktif varlıklarından gelen gelirlerle finanse etmeleridir." },
+            { id: 75, cat: 'genel', text: "Finansal özgürlük bir varış noktası değil, ömür boyu süren disiplinli bir yolculuktur." },
+
+            // FİNANS TARİHİ (76-100)
+            { id: 76, cat: 'tarih', text: "Tarihteki ilk kağıt para 7. yüzyılda Çin'de Tang Hanedanlığı döneminde ticareti kolaylaştırmak için kullanılmıştır." },
+            { id: 77, cat: 'tarih', text: "Dünyanın bilinen ilk borsası 1602 yılında Hollanda Doğu Hindistan Şirketi hisselerini ticaret yapmak için Amsterdam'da kuruldu." },
+            { id: 78, cat: 'tarih', text: "Lidyalılar M.Ö. 7. yüzyılda elektrum madeninden ilk resmi madeni parayı basarak takas usulüne son verdi." },
+            { id: 79, cat: 'tarih', text: "1637'deki Lale Çılgınlığı, tarihteki kaydedilmiş ilk spekülatif finansal balon olarak kabul edilir." },
+            { id: 80, cat: 'tarih', text: "1929 Büyük Buhranı, New York Borsası'nın çöküşüyle başlayıp tüm dünyayı yıllarca süren ekonomik krize sürüklemiştir." },
+            { id: 81, cat: 'tarih', text: "Fiat Para: Arkasında altın veya gümüş gibi fiziksel bir emtia desteği olmayan, sadece hükümet güvenine dayalı para birimidir." },
+            { id: 82, cat: 'tarih', text: "Bretton Woods Anlaşması (1944) ile dünya para birimleri ABD dolarına, dolar ise altına endekslenmiştir." },
+            { id: 83, cat: 'tarih', text: "1971'de ABD Başkanı Nixon, doların altına endeksli olma sistemini (Altın Standardı) tamamen kaldırmıştır." },
+            { id: 84, cat: 'tarih', text: "İlk kredi kartı olan 'Diners Club', 1950 yılında kurucusunun restoranda cüzdanını unutması fikri üzerine doğmuştur." },
+            { id: 85, cat: 'tarih', text: "Bitcoin, 2008 küresel finans krizine tepki olarak 2009'da Satoshi Nakamoto takma adlı kişi/grup tarafından başlatıldı." },
+            { id: 86, cat: 'tarih', text: "Tarihin en büyük hiperenflasyonlarından biri Weimar Cumhuriyeti'nde (Almanya, 1923) yaşanmış, parayla duvar kağıdı kaplanmıştır." },
+            { id: 87, cat: 'tarih', text: "Medici Ailesi, Rönesans döneminde modern bankacılık tekniklerini (çift defter tutma) geliştirerek finansal imparatorluk kurdu." },
+            { id: 88, cat: 'tarih', text: "Wall Street ismi, 17. yüzyılda New York'taki Hollandalı yerleşimcilerin yerlilerden korunmak için ördüğü gerçek duvardan gelir." },
+            { id: 89, cat: 'tarih', text: "2008 Küresel Ekonomik Krizi, ABD'deki yüksek riskli (subprime) konut kredilerinin batmasıyla tetiklenmiştir." },
+            { id: 90, cat: 'tarih', text: "IMF (Uluslararası Para Fonu) ve Dünya Bankası, küresel ekonomik sistemi yeniden yapılandırmak amacıyla 1944'te kuruldu." },
+            { id: 91, cat: 'tarih', text: "En eski merkezi banka 1668'de kurulan İsveç Merkez Bankası'dır (Sveriges Riksbank)." },
+            { id: 92, cat: 'tarih', text: "Enflasyon kelimesi Latince 'şişmek' veya 'üflemek' anlamına gelen 'inflare' kökünden türetilmiştir." },
+            { id: 93, cat: 'tarih', text: "Güney Denizi Balonu (1720), ünlü bilim insanı Isaac Newton'ın da tüm servetini kaybetmesine neden olan tarihi bir çöküştür." },
+            { id: 94, cat: 'tarih', text: "Banka (Bank) kelimesi, İtalyanca tezgah veya masa anlamına gelen 'banco' kelimesinden gelir; bankerler işlemlerini masada yapardı." },
+            { id: 95, cat: 'tarih', text: "İflas (Bankruptcy) kelimesi, borcunu ödeyemeyen bankerlerin tezgahlarının kırılması eyleminden ('banca rotta') türemiştir." },
+            { id: 96, cat: 'tarih', text: "Tarihteki ilk vadeli işlem (futures) piyasası, pirinç tüccarları için 1730 yılında Japonya'da (Dojima Pirinç Borsası) kurulmuştur." },
+            { id: 97, cat: 'tarih', text: "Para basma yetkisine (Senyoraj) sahip olmak, devletlerin en büyük egemenlik ve finansal güç göstergelerinden biridir." },
+            { id: 98, cat: 'tarih', text: "Dot-com Balonu (2000), internet şirketlerinin hisselerinin aşırı değerlenip aniden çökmesiyle sonuçlanan krizdir." },
+            { id: 99, cat: 'tarih', text: "Tarihteki ilk enflasyonist krizlerden biri Roma İmparatorluğu'nda imparatorların paradaki gümüş oranını düşürmesiyle çıkmıştır." },
+            { id: 100, cat: 'tarih', text: "Finans tarihi bize gösteriyor ki; insan psikolojisi değişmedikçe, finansal balonlar ve krizler döngüsel olarak tekrarlanacaktır." }
+        ];
+
+        // Okunan bilgileri tarayıcı hafızasında tutmak için Set kullanıyoruz
+        let readFacts = new Set(JSON.parse(localStorage.getItem('readFacts')) || []);
+
+        const categoryNames = {
+            all: 'Tümü',
+            birikim: 'Birikim & Bütçe',
+            yatirim: 'Yatırım & Borsa',
+            genel: 'Finansal Zeka',
+            tarih: 'Finans Tarihi'
+        };
+
+        // Kartları Ekrana Basma Fonksiyonu
+        function renderCards(facts) {
+            const grid = document.getElementById('facts-grid');
+            grid.innerHTML = '';
+
+            facts.forEach(fact => {
+                const isRead = readFacts.has(fact.id);
+                const card = document.createElement('div');
+                card.className = `info-card ${isRead ? 'is-read' : ''}`;
+                card.setAttribute('data-id', fact.id);
+
+                card.innerHTML = `
+                    <div class="card-number">#${fact.id}</div>
+                    <div>
+                        <span class="category-badge cat-${fact.cat}">${categoryNames[fact.cat]}</span>
+                        <p class="card-text">${fact.text}</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="read-btn" onclick="toggleRead(${fact.id})">
+                            <i class="${isRead ? 'fa-solid' : 'fa-regular'} fa-circle-check"></i> 
+                            ${isRead ? 'Okundu' : 'Okundu İşaretle'}
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            updateStats();
+        }
+
+        // Kategori Filtreleme
+        function filterCategory(category, button) {
+            // Aktif buton stilini değiştirme
+            document.querySelectorAll('.controls .btn').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            if (category === 'all') {
+                renderCards(financeFacts);
+            } else {
+                const filtered = financeFacts.filter(f => f.cat === category);
+                renderCards(filtered);
+            }
+        }
+
+        // Okundu/Okunmadı Durumu Değiştirme
+        function toggleRead(id) {
+            if (readFacts.has(id)) {
+                readFacts.delete(id);
+            } else {
+                readFacts.add(id);
+            }
+            localStorage.setItem('readFacts', JSON.stringify([...readFacts]));
+            
+            // Kart görünümünü anlık güncelleme
+            const card = document.querySelector(`.info-card[data-id="${id}"]`);
+            if (card) {
+                card.classList.toggle('is-read');
+                const btn = card.querySelector('.read-btn');
+                const isRead = readFacts.has(id);
+                btn.innerHTML = `<i class="${isRead ? 'fa-solid' : 'fa-regular'} fa-circle-check"></i> ${isRead ? 'Okundu' : 'Okundu İşaretle'}`;
+            }
+            updateStats();
+        }
+
+        // İstatistik Güncelleme
+        function updateStats() {
+            document.getElementById('read-count').innerText = readFacts.size;
+        }
+
+        // Rastgele Bilgi Getirme (Modal)
+        function showRandomFact() {
+            const randomIndex = Math.floor(Math.random() * financeFacts.length);
+            const fact = financeFacts[randomIndex];
+            
+            const modal = document.getElementById('fact-modal');
+            const modalText = document.getElementById('modal-text');
+            const modalBadge = document.getElementById('modal-badge');
+
+            modalBadge.className = `category-badge cat-${fact.cat}`;
+            modalBadge.innerText = categoryNames[fact.cat];
+            modalText.innerText = `#${fact.id} - ${fact.text}`;
+            
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('fact-modal').style.display = 'none';
+        }
+
+        // Dışarı tıklayınca modal kapatma
+        window.onclick = function(event) {
+            const modal = document.getElementById('fact-modal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Sayfa ilk açıldığında kartları yükle
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCards(financeFacts);
+        });
+    </script>
+</body>
+</html>
